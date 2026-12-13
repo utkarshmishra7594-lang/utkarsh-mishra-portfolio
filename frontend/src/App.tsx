@@ -1,14 +1,92 @@
-
+import { useRef, useState } from "react";
 import { ArrowUpRight,ArrowDownToLine,Code2, Layers, Terminal } from "lucide-react";
 
 function App() {
+    const isSubmittingRef = useRef(false);
+    const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [statusMessage, setStatusMessage] = useState("");
+  const [statusType, setStatusType] = useState<"success" | "error" | "">("");
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+    const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+
+    setErrors((prev) => ({
+      ...prev,
+      [name]: "",
+    }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (isSubmittingRef.current) return;
+
+    isSubmittingRef.current = true;
+
+
+    setIsSubmitting(true);
+    setStatusMessage("");
+    setStatusType("");
+    setErrors({});
+
+    try {
+      const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
+
+      const response = await fetch(`${API_BASE_URL}/api/contact`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setErrors(data.errors ?? {});
+        setStatusMessage("Please correct the highlighted fields.");
+        setStatusType("error");
+        return;
+      }
+
+      setStatusMessage(data.message || "Message sent successfully!");
+      setStatusType("success");
+
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
+    } catch (error) {
+      setStatusMessage("Unable to connect to the server. Please try again.");
+      setStatusType("error");
+    } finally {
+      isSubmittingRef.current = false;
+      setIsSubmitting(false);
+    }
+  };
   return (
     <main
       id="home"
       className="min-h-screen overflow-x-clip bg-[#080D1A] text-slate-100"
     >
 
-      
+
       {/* Navigation */}
       <nav className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-6 py-5 md:flex-row md:items-center md:justify-between">
@@ -383,7 +461,7 @@ function App() {
 
                 <span className="rounded-full border border-yellow-500/30 bg-yellow-500/10 px-3 py-1 text-xs text-yellow-300">
                   Early Setup
-                  
+
                 </span>
               </div>
 
@@ -501,109 +579,183 @@ function App() {
 
 
       {/* Contact Section */}
-      <section
-        id="contact"
-        className="border-t border-slate-800 bg-[#0B1220] px-6 py-24"
-      >
-        <div className="mx-auto max-w-4xl text-center">
-
-          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-blue-400">
-            Get In Touch
-          </p>
-
-          <h2 className="text-3xl font-bold text-white md:text-4xl">
-            Let's Connect
-          </h2>
-
-          <p className="mx-auto mt-5 max-w-2xl leading-8 text-slate-400">
-            I'm open to connecting with fellow developers,
-            learning from new perspectives, and exploring
-            software development internship opportunities.
-          </p>
-
-          {/* Contact Button */}
-          <div className="mt-8">
-            <a
-              href="mailto:utkarshmishra7594@gmail.com"
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 font-medium text-white transition hover:bg-blue-500"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="19"
-                height="19"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <rect x="3" y="5" width="18" height="14" rx="2" />
-                <path d="m3 7 9 6 9-6" />
-              </svg>
-              Contact Me
-              <ArrowUpRight size={18} />
-            </a>
+      <section id="contact" className="py-24 px-6">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-12">
+            <p className="text-sm uppercase tracking-widest text-cyan-400 mb-3">
+              Get In Touch
+            </p>
+            <h2 className="text-4xl font-bold mb-4">Let's Connect</h2>
+            <p className="text-gray-400">
+              Have an opportunity or want to discuss a project? Send me a message.
+            </p>
           </div>
 
-          {/* Email Address */}
-          <a
-            href="mailto:utkarshmishra7594@gmail.com"
-            className="mt-5 inline-block text-sm text-slate-400 transition hover:text-blue-400"
-          >
-            utkarshmishra7594@gmail.com
-          </a>
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="grid md:grid-cols-2 gap-6">
+              <div>
+                <label htmlFor="name" className="block mb-2 text-sm">
+                  Your Name
+                </label>
 
-          {/* Social Profile Buttons */}
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+                <input
+                  id="name"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  onInvalid={(e) => {
+                    e.preventDefault();
+                    setErrors((prev) => ({
+                      ...prev,
+                      name: "Please enter your name.",
+                    }));
+                  }}
+                  maxLength={100}
+                  required
+                  aria-invalid={!!errors.name}
+                  aria-describedby={errors.name ? "name-error" : undefined}
+                  className="w-full rounded-lg bg-gray-900 border border-gray-700 p-3 text-white"
+                  placeholder="Enter your name"
+                />
 
-            {/* GitHub */}
-            <a
-              href="https://github.com/utkarshmishra7594-lang"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-slate-700 px-6 py-3 text-sm font-medium text-slate-200 transition hover:border-blue-500 hover:text-blue-300"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="19"
-                height="19"
-                viewBox="0 0 24 24"
-                fill="currentColor"
+                {errors.name && (
+                  <p id="name-error" className="text-red-400 text-sm mt-1">
+                    {errors.name}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label htmlFor="email" className="block mb-2 text-sm">
+                  Your Email
+                </label>
+
+
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  onInvalid={() => {
+                    setErrors((prev) => ({
+                      ...prev,
+                      email: "Please enter a valid email address.",
+                    }));
+                  }}
+                  required
+                  aria-invalid={!!errors.email}
+                  aria-describedby={errors.email ? "email-error" : undefined}
+                  className="w-full rounded-lg bg-gray-900 border border-gray-700 p-3 text-white"
+                  placeholder="Enter your email"
+                />
+
+                {errors.email && (
+                  <p id="email-error" className="text-red-400 text-sm mt-1">
+                    {errors.email}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="subject" className="block mb-2 text-sm">
+                Subject
+              </label>
+
+              <input
+                id="subject"
+                name="subject"
+                value={formData.subject}
+                onChange={handleChange}
+                onInvalid={(e) => {
+                e.preventDefault();
+                setErrors((prev) => ({
+                  ...prev,
+                  subject: "Please enter a subject.",
+                }));
+              }}
+                maxLength={150}
+                required
+                aria-invalid={!!errors.subject}
+                aria-describedby={errors.subject ? "subject-error" : undefined}
+                className="w-full rounded-lg bg-gray-900 border border-gray-700 p-3 text-white"
+                placeholder="Enter subject"
+              />
+
+              {errors.subject && (
+                <p id="subject-error" className="text-red-400 text-sm mt-1">
+                  {errors.subject}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="message" className="block mb-2 text-sm">
+                Message
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
+                onInvalid={(e) => {
+                  e.preventDefault();
+                  setErrors((prev) => ({
+                    ...prev,
+                    message: "Please enter your message.",
+                  }));
+                }}
+                maxLength={2000}
+                rows={6}
+                required
+                aria-invalid={!!errors.message}
+                aria-describedby={errors.message ? "message-error" : undefined}
+                className="w-full rounded-lg bg-gray-900 border border-gray-700 p-3 text-white resize-none"
+                placeholder="Write your message..."
+              />
+
+              {errors.message && (
+                <p id="message-error" className="text-red-400 text-sm mt-1">
+                  {errors.message}
+                </p>
+              )}
+            </div>
+
+            {statusMessage && (
+              <p
+                role="status"
+                className={statusType === "success" ? "text-green-400" : "text-red-400"}
               >
-                <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15.99 1.69 2.59 1.2 3.22.92.1-.72.39-1.2.7-1.48-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.1 5.52.4.35.75 1.03.75 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
-              </svg>
-              GitHub Profile
-              <ArrowUpRight size={18} />
-            </a>
+                {statusMessage}
+              </p>
+            )}
 
-            {/* LinkedIn */}
-            <a
-              href="https://www.linkedin.com/in/utkarsh-mishra-b16352367/"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-slate-700 px-6 py-3 text-sm font-medium text-slate-200 transition hover:border-blue-500 hover:text-blue-300"
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full md:w-auto px-8 py-3 rounded-lg bg-cyan-500 text-black font-semibold hover:bg-cyan-400 transition disabled:opacity-50"
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="19"
-                height="19"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path d="M20.45 2H3.55A1.55 1.55 0 0 0 2 3.55v16.9A1.55 1.55 0 0 0 3.55 22h16.9A1.55 1.55 0 0 0 22 20.45V3.55A1.55 1.55 0 0 0 20.45 2ZM8 19H5V9h3ZM6.5 7.7A1.75 1.75 0 1 1 6.5 4.2a1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-4.87c0-1.16-.02-2.65-1.62-2.65-1.62 0-1.87 1.26-1.87 2.56V19h-3V9h2.88v1.37h.04a3.16 3.16 0 0 1 2.84-1.56c3.04 0 3.6 2 3.6 4.6Z" />
-              </svg>
-              LinkedIn Profile
-              <ArrowUpRight size={18} />
-            </a>
+              {isSubmitting ? "Sending..." : "Send Message"}
+            </button>
+          </form>
 
+          <div className="text-center mt-10 text-gray-400">
+            <p>Or contact me directly:</p>
+            <a
+              href="mailto:utkarshmishra7594@gmail.com"
+              className="text-cyan-400 hover:underline mt-2 inline-block"
+            >
+              utkarshmishra7594@gmail.com
+            </a>
           </div>
         </div>
       </section>
 
 
 
-      
+
+
       {/* Footer */}
       <footer className="border-t border-slate-800 bg-[#080D1A] px-6 py-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-3 text-center">

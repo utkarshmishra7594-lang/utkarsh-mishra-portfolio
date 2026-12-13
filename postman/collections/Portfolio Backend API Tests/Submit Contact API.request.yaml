@@ -1,0 +1,54 @@
+$kind: http-request
+url: "{{base_url}}/api/contact"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Postman Test\",\r
+
+    \  \"email\": \"postman@example.com\",\r
+
+    \  \"subject\": \"Collection Runner Test\",\r
+
+    \  \"message\": \"Testing the complete API collection.\"\r
+
+    }"
+scripts:
+  - type: beforeRequest
+    code: pm.variables.set("longMessage", "A".repeat(2001));
+    language: text/javascript
+  - type: afterResponse
+    code: "pm.test(\"Contact API returns 200 OK\", () => {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Contact submission is successful\", () => {\r
+
+      \    const response = pm.response.json();\r
+
+      \    pm.expect(response.status).to.eql(\"success\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Success message is correct\", () => {\r
+
+      \    const response = pm.response.json();\r
+
+      \    pm.expect(response.message).to.eql(\r
+
+      \        \"Your message has been received successfully!\"\r
+
+      \    );\r
+
+      });"
+    language: text/javascript
+order: 3000

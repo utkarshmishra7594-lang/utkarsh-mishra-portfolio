@@ -1,0 +1,44 @@
+$kind: http-request
+name: Health Check API
+description: ""
+url: "{{base_url}}/api/health"
+method: GET
+body:
+  type: json
+  content: ""
+scripts:
+  - type: beforeRequest
+    code: "// pm.test(\"Health API returns 200 OK\", function () {\r
+
+      //     pm.expect(pm.response.code).to.eql(200);\r
+
+      // });\r
+
+      \r
+
+      // pm.test(\"Response status is success\", function () {\r
+
+      //     const response = pm.response.json();\r
+
+      //     pm.expect(response.status).to.eql(\"success\");\r
+
+      // });"
+    language: text/javascript
+  - type: afterResponse
+    code: "pm.test(\"Health API returns 200 OK\", () => {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response status is success\", () => {\r
+
+      \    const response = pm.response.json();\r
+
+      \    pm.expect(response.status).to.eql(\"success\");\r
+
+      });"
+    language: text/javascript
+order: 2000

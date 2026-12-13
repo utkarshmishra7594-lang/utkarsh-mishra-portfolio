@@ -1,0 +1,27 @@
+{
+	"id": "6b1e6451de4120884e3d1a6a",
+	"name": "Portfolio Backend API Tests",
+	"timestamp": "2026-12-13T09:24:34.438Z",
+	"collection_id": "Fc77602A3aeB10E95ceFCF4a",
+	"folder_id": 0,
+	"environment_id": "e474455b-0419-49ce-9246-61a5c330b6fd",
+	"totalPass": 5,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-12-13T09:24:33.727Z",
+	"totalFail": 0,
+	"results": [],
+	"count": 1,
+	"totalTime": 0,
+	"collection": {
+		"requests": [
+			{
+				"id": "dDFDfC44Feb30cE69f7a0335"
+			},
+			{
+				"id": "172b6FE7aCb911Ca58AEcEf9"
+			}
+		]
+	}
+}
