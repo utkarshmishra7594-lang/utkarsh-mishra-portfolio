@@ -1,0 +1,69 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Portfolio Backend API Tests",
+    "version": "1.0.0",
+    "description": ""
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080"
+    },
+    {
+      "url": "{{base_url}}"
+    },
+    {
+      "url": ""
+    }
+  ],
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Health Check API",
+        "responses": {}
+      }
+    },
+    "/api/contact": {
+      "post": {
+        "summary": "Submit Contact API",
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "subject": {
+                    "type": "string"
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "name": "Postman Test",
+                "email": "postman@example.com",
+                "subject": "Collection Runner Test",
+                "message": "Testing the complete API collection."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/": {
+      "get": {
+        "summary": "New Request",
+        "responses": {}
+      }
+    }
+  }
+}
