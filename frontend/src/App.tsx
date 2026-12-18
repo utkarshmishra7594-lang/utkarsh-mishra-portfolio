@@ -72,7 +72,7 @@ function App() {
         subject: "",
         message: "",
       });
-    } catch (error) {
+    } catch {
       setStatusMessage("Unable to connect to the server. Please try again.");
       setStatusType("error");
     } finally {
@@ -435,9 +435,8 @@ function App() {
         className="border-t border-slate-800 bg-[#0B1220] px-6 py-24"
       >
         <div className="mx-auto max-w-7xl">
-
           <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-blue-400">
-            Projects & Ideas
+            Projects
           </p>
 
           <h2 className="text-4xl font-bold text-white sm:text-5xl">
@@ -445,96 +444,222 @@ function App() {
           </h2>
 
           <p className="mt-5 max-w-2xl leading-8 text-slate-400">
-            A selection of projects and ideas that reflect my learning,
-            problem-solving approach, and interest in software development.
+            Completed full-stack and backend-driven web applications built with
+            Java, Spring Boot, React, Python, and relational databases.
           </p>
 
           <div className="mt-12 grid gap-7 md:grid-cols-2">
-
-            {/* AI Twin */}
-            <article className="group rounded-2xl border border-slate-800 bg-[#10182B] p-7 transition duration-300 hover:-translate-y-1 hover:border-blue-500/50">
-
-              <div className="flex items-center justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-xl text-blue-400">
-                  AI
+            {/* Full-Stack Portfolio & Contact API */}
+            <article className="group flex h-full flex-col rounded-2xl border border-slate-800 bg-[#10182B] p-7 transition duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:bg-[#131D33] hover:shadow-[0_20px_50px_-15px_rgba(37,99,235,0.2)]">
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-blue-500/10 font-mono text-sm font-bold tracking-wider text-blue-400">
+                  FP
                 </div>
 
-                <span className="rounded-full border border-yellow-500/30 bg-yellow-500/10 px-3 py-1 text-xs text-yellow-300">
-                  Early Setup
-
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  Completed · Live
                 </span>
               </div>
 
-              <h3 className="mt-7 text-2xl font-semibold text-white">
-                AI Twin
+              <h3 className="mt-6 text-2xl font-semibold tracking-tight text-white">
+                Full-Stack Portfolio & Contact API
               </h3>
 
-              <p className="mt-4 leading-7 text-slate-400">
-                A planned personal and professional knowledge system
-                intended to organize information, retain useful context,
-                and provide knowledge-based answers. Initial project
-                setup and README preparation have been completed.
+              <p className="mt-1.5 text-sm font-medium text-blue-400/90">
+                Full-Stack Web Application & REST API
               </p>
 
-              <div className="mt-7 flex flex-wrap gap-2">
-                <span className="rounded-md bg-slate-800 px-3 py-1.5 text-xs text-slate-300">
-                  Artificial Intelligence
-                </span>
-                <span className="rounded-md bg-slate-800 px-3 py-1.5 text-xs text-slate-300">
-                  Knowledge Management
-                </span>
-              </div>
+              <p className="mt-4 text-sm leading-7 text-slate-400 sm:text-base">
+                A full-stack personal portfolio with a React and TypeScript
+                frontend connected to a Java Spring Boot REST API and PostgreSQL
+                database. Implements validated contact form submissions (POST
+                /api/contact), centralized exception handling
+                (@RestControllerAdvice), a health check endpoint (GET
+                /api/health), and JUnit/MockMvc unit tests, packaged with Docker
+                and deployed on Render.
+              </p>
 
-              <div className="mt-7 border-t border-slate-800 pt-5">
-                <p className="text-sm text-slate-500">
-                  Personal project · Planning and initial setup
-                </p>
+              <div className="mt-auto pt-7">
+                <div className="flex flex-wrap gap-2">
+                  <span className="rounded-md border border-slate-700/70 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-slate-300 transition group-hover:border-slate-600/80">
+                    React
+                  </span>
+                  <span className="rounded-md border border-slate-700/70 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-slate-300 transition group-hover:border-slate-600/80">
+                    TypeScript
+                  </span>
+                  <span className="rounded-md border border-slate-700/70 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-slate-300 transition group-hover:border-slate-600/80">
+                    Java
+                  </span>
+                  <span className="rounded-md border border-slate-700/70 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-slate-300 transition group-hover:border-slate-600/80">
+                    Spring Boot
+                  </span>
+                  <span className="rounded-md border border-slate-700/70 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-slate-300 transition group-hover:border-slate-600/80">
+                    PostgreSQL
+                  </span>
+                </div>
+
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/90 pt-5 text-sm">
+                  <span className="text-slate-400">Deployed on Render</span>
+
+                  <a
+                    href="https://utkarsh-mishra-dev-portfolio-8472.onrender.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-md font-medium text-blue-400 transition hover:text-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                  >
+                    Live Demo
+                    <ArrowUpRight
+                      className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      size={16}
+                    />
+                  </a>
+                </div>
               </div>
             </article>
 
-            {/* Kisan Setu */}
-            <article className="group rounded-2xl border border-slate-800 bg-[#10182B] p-7 transition duration-300 hover:-translate-y-1 hover:border-blue-500/50">
-
-              <div className="flex items-center justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-green-500/10 text-xl text-green-400">
-                  KS
+            {/* Weather Dashboard */}
+            <article className="group flex h-full flex-col rounded-2xl border border-slate-800 bg-[#10182B] p-7 transition duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:bg-[#131D33] hover:shadow-[0_20px_50px_-15px_rgba(37,99,235,0.2)]">
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-cyan-500/10 font-mono text-sm font-bold tracking-wider text-cyan-400">
+                  WD
                 </div>
 
-                <span className="rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs text-blue-300">
-                  SIH 2026 Concept
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  Completed · Live
                 </span>
               </div>
 
-              <h3 className="mt-7 text-2xl font-semibold text-white">
-                Kisan Setu
+              <h3 className="mt-6 text-2xl font-semibold tracking-tight text-white">
+                Weather Dashboard
               </h3>
 
-              <p className="mt-4 leading-7 text-slate-400">
-                An innovation concept for improving farmers' access to
-                mandi services through feature-phone booking, queue
-                updates, and AI-assisted quality pre-screening with
-                human oversight.Proposed as a solution concept for SIH 2026.
+              <p className="mt-1.5 text-sm font-medium text-blue-400/90">
+                Weather Forecast & Analytics Web App
               </p>
 
-              <div className="mt-7 flex flex-wrap gap-2">
-                <span className="rounded-md bg-slate-800 px-3 py-1.5 text-xs text-slate-300">
-                  AI-Assisted Workflow
-                </span>
-                <span className="rounded-md bg-slate-800 px-3 py-1.5 text-xs text-slate-300">
-                  Digital Agriculture
-                </span>
-                <span className="rounded-md bg-slate-800 px-3 py-1.5 text-xs text-slate-300">
-                  IVR Concept
-                </span>
-              </div>
+              <p className="mt-4 text-sm leading-7 text-slate-400 sm:text-base">
+                A responsive weather dashboard built with Python, Flask, HTML,
+                CSS, JavaScript, and Bootstrap using the OpenWeatherMap API.
+                Displays current weather metrics with progress bars, 5-day and
+                24-hour forecasts in 3-hour intervals, a Chart.js temperature
+                trend chart, browser geolocation lookup, next-day rain alerts,
+                °C/°F unit switching, dark/light mode, and localStorage
+                persistence for home city, favorites, and search history.
+              </p>
 
-              <div className="mt-7 border-t border-slate-800 pt-5">
-                <p className="text-sm text-slate-500">
-                  Innovation concept · Solution design and presentation
-                </p>
+              <div className="mt-auto pt-7">
+                <div className="flex flex-wrap gap-2">
+                  <span className="rounded-md border border-slate-700/70 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-slate-300 transition group-hover:border-slate-600/80">
+                    Python
+                  </span>
+                  <span className="rounded-md border border-slate-700/70 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-slate-300 transition group-hover:border-slate-600/80">
+                    Flask
+                  </span>
+                  <span className="rounded-md border border-slate-700/70 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-slate-300 transition group-hover:border-slate-600/80">
+                    HTML
+                  </span>
+                  <span className="rounded-md border border-slate-700/70 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-slate-300 transition group-hover:border-slate-600/80">
+                    CSS
+                  </span>
+                  <span className="rounded-md border border-slate-700/70 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-slate-300 transition group-hover:border-slate-600/80">
+                    JavaScript
+                  </span>
+                  <span className="rounded-md border border-slate-700/70 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-slate-300 transition group-hover:border-slate-600/80">
+                    Bootstrap
+                  </span>
+                  <span className="rounded-md border border-slate-700/70 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-slate-300 transition group-hover:border-slate-600/80">
+                    OpenWeatherMap API
+                  </span>
+                </div>
+
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/90 pt-5 text-sm">
+                  <span className="text-slate-400">
+                    Completed web application · REST API integration
+                  </span>
+
+                  <a
+                    href="https://weather-dashboard-cpic.onrender.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-md font-medium text-blue-400 transition hover:text-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                  >
+                    Live Demo
+                    <ArrowUpRight
+                      className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      size={16}
+                    />
+                  </a>
+                </div>
               </div>
             </article>
 
+            {/* Cyber Cafe Management System */}
+            <article className="group flex h-full flex-col rounded-2xl border border-slate-800 bg-[#10182B] p-7 transition duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:bg-[#131D33] hover:shadow-[0_20px_50px_-15px_rgba(37,99,235,0.2)]">
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-indigo-500/10 font-mono text-sm font-bold tracking-wider text-indigo-300">
+                  CC
+                </div>
+
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
+                  Completed · GitHub
+                </span>
+              </div>
+
+              <h3 className="mt-6 text-2xl font-semibold tracking-tight text-white">
+                Cyber Cafe Management System
+              </h3>
+
+              <p className="mt-1.5 text-sm font-medium text-blue-400/90">
+                Relational DBMS & Billing Web App
+              </p>
+
+              <p className="mt-4 text-sm leading-7 text-slate-400 sm:text-base">
+                A DBMS-focused web application built with Python, Flask, and
+                MySQL using raw parameterized SQL (no ORM) across 7 normalized
+                InnoDB tables, 3 SQL views, and 5 indexes. Implements Scrypt
+                admin authentication, CSRF protection, pessimistic row locking
+                (SELECT ... FOR UPDATE) for concurrent PC allocation, ACID
+                checkout billing, 1:N partial payments (Cash/UPI) with
+                overpayment rollback, and an automated Python verification
+                script.
+              </p>
+
+              <div className="mt-auto pt-7">
+                <div className="flex flex-wrap gap-2">
+                  <span className="rounded-md border border-slate-700/70 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-slate-300 transition group-hover:border-slate-600/80">
+                    Python
+                  </span>
+                  <span className="rounded-md border border-slate-700/70 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-slate-300 transition group-hover:border-slate-600/80">
+                    Flask
+                  </span>
+                  <span className="rounded-md border border-slate-700/70 bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-slate-300 transition group-hover:border-slate-600/80">
+                    MySQL
+                  </span>
+                </div>
+
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/90 pt-5 text-sm">
+                  <span className="text-slate-400">
+                    Not deployed · Source available
+                  </span>
+
+                  <a
+                    href="https://github.com/utkarshmishra7594-lang/CyberCafeManagement"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-md font-medium text-blue-400 transition hover:text-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                  >
+                    View on GitHub
+                    <ArrowUpRight
+                      className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      size={16}
+                    />
+                  </a>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
