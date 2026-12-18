@@ -14,6 +14,11 @@ A full-stack personal portfolio application built with **React**, **TypeScript**
 
 ---
 
+## Portfolio Preview
+
+![Portfolio Homepage](screenshots/portfolio-home.png)
+
+---
 ## Architecture Overview
 
 ```text
@@ -386,3 +391,4 @@ An OpenAPI 3.0 spec and Postman collection covering `GET /api/health` and `POST 
 - **LinkedIn:** https://linkedin.com/in/utkarsh-mishra-b16352367
 - **LeetCode:** https://leetcode.com/u/2tAN1z1zAi/
 - **GeeksforGeeks:** https://www.geeksforgeeks.org/profile/utkarshmindvx
+
