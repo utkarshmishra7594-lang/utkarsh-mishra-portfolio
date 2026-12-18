@@ -7,6 +7,10 @@ A full-stack personal portfolio application built with **React**, **TypeScript**
 - **Repository:** https://github.com/utkarshmishra7594-lang/utkarsh-mishra-portfolio
 
 > **Note:** Both services are hosted on Render. If the backend has been idle, the first request may take a few seconds while the instance wakes up.
+>
+> ## Portfolio Preview
+
+![Portfolio Homepage](screenshots/portfolio-home.png)
 
 ---
 
