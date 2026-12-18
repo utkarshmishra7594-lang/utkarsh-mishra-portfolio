@@ -1,5 +1,13 @@
 import { useRef, useState } from "react";
-import { ArrowUpRight,ArrowDownToLine,Code2, Layers, Terminal } from "lucide-react";
+import {
+  ArrowDownToLine,
+  ArrowUpRight,
+  Code2,
+  Database,
+  Layers,
+  Server,
+  Terminal,
+} from "lucide-react";
 
 function App() {
     const isSubmittingRef = useRef(false);
@@ -114,117 +122,170 @@ function App() {
 
 
       {/* Hero */}
-      <section className="relative mx-auto flex min-h-[75vh] max-w-7xl items-center px-6 py-20">
+      <section className="relative mx-auto flex min-h-[75vh] max-w-7xl items-center px-6 py-14 sm:py-16 md:py-20">
         <div className="pointer-events-none absolute right-10 top-10 h-72 w-72 rounded-full bg-blue-600/20 blur-[120px]" />
 
-        <div className="relative grid w-full items-center gap-16 md:grid-cols-2">
+        <div className="relative grid w-full items-center gap-12 md:grid-cols-2 md:gap-16">
           <div>
-            <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-2 text-sm text-blue-300">
-              <span className="h-2 w-2 rounded-full bg-blue-400" />
-              B.Tech CSE Student · Class of 2029
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-2 text-xs text-blue-300 sm:mb-8 sm:text-sm">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-blue-400" />
+              B.Tech CSE · Sitare University · Class of 2029
             </div>
 
-            <p className="mb-4 text-lg font-medium text-slate-400">
-              Hello, I'm Utkarsh Mishra.
+            <p className="mb-3 text-base font-medium text-slate-400 sm:mb-4 sm:text-lg">
+              Hello, I&apos;m Utkarsh Mishra.
             </p>
 
-            <h1 className="max-w-2xl text-5xl font-bold leading-tight tracking-tight sm:text-6xl lg:text-7xl">
-              Building my path in{" "}
+            <h1 className="max-w-2xl text-3xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+              Building{" "}
               <span className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
-                software development.
-              </span>
+                Java Backends &amp; Full-Stack
+              </span>{" "}
+              Web Applications.
             </h1>
 
-            <p className="mt-7 max-w-xl text-lg leading-8 text-slate-400">
-              A Computer Science student focused on strengthening my
-              programming fundamentals, solving problems, and building
-              useful applications.
+            <p className="mt-6 max-w-xl text-base leading-7 text-slate-400 sm:mt-7 sm:text-lg sm:leading-8">
+              I&apos;m a B.Tech CSE student at Sitare University (Class of 2029)
+              focusing on Java Backend and Full-Stack Development. I&apos;m
+              developing practical skills in Java, Spring Boot, REST APIs, SQL,
+              React, and TypeScript, and have solved 300+ DSA problems on
+              GeeksforGeeks.
             </p>
 
-            <div className="mt-10 flex flex-wrap gap-4">
+            <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">
               <a
                 href="#projects"
-                className="rounded-xl bg-blue-600 px-6 py-3.5 font-medium transition hover:bg-blue-500"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 font-medium text-white transition hover:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080D1A] sm:w-auto"
               >
-                Explore my work
-                <ArrowUpRight className="ml-2 inline" size={18} />
-              </a>
-
-              <a
-                href="#about"
-                className="rounded-xl border border-slate-700 px-6 py-3.5 font-medium transition hover:border-slate-500"
-              >
-                About me
+                Explore My Work
+                <ArrowUpRight size={18} />
               </a>
 
               <a
                 href="/Resume_Utkarsh_Mishra.pdf"
                 download="Utkarsh_Mishra_Resume.pdf"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 px-6 py-3.5 font-medium text-slate-200 transition hover:border-blue-500 hover:text-blue-300"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700 px-6 py-3.5 font-medium text-slate-200 transition hover:border-blue-500 hover:text-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080D1A] sm:w-auto"
               >
                 Download Resume
                 <ArrowDownToLine size={18} />
               </a>
+            </div>
 
+            {/* Coding & Social Profile Links */}
+            <div className="mt-7 flex flex-wrap items-center gap-2.5 sm:mt-8">
+              <a
+                href="https://github.com/utkarshmishra7594-lang"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-[#10182B] px-3.5 py-2 text-xs font-medium text-slate-300 transition hover:border-blue-500/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 sm:text-sm"
+              >
+                <svg
+                  aria-hidden="true"
+                  className="h-4 w-4 text-slate-400"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                </svg>
+                GitHub
+              </a>
+
+              <a
+                href="https://linkedin.com/in/utkarsh-mishra-b16352367"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-[#10182B] px-3.5 py-2 text-xs font-medium text-slate-300 transition hover:border-blue-500/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 sm:text-sm"
+              >
+                <svg
+                  aria-hidden="true"
+                  className="h-4 w-4 text-blue-400"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                </svg>
+                LinkedIn
+              </a>
+
+              <a
+                href="https://leetcode.com/u/2tAN1z1zAi/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-[#10182B] px-3.5 py-2 text-xs font-medium text-slate-300 transition hover:border-blue-500/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 sm:text-sm"
+              >
+                <Code2 className="text-cyan-400" size={16} aria-hidden="true" />
+                LeetCode
+              </a>
+
+              <a
+                href="https://www.geeksforgeeks.org/profile/utkarshmindvx"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-[#10182B] px-3.5 py-2 text-xs font-medium text-slate-300 transition hover:border-blue-500/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 sm:text-sm"
+              >
+                <Terminal className="text-emerald-400" size={16} aria-hidden="true" />
+                GeeksforGeeks
+              </a>
             </div>
           </div>
 
           {/* Developer visual */}
-          <div className="relative mx-auto w-full max-w-md">
-            <div className="rounded-2xl border border-slate-700/80 bg-[#10182B] p-6 shadow-2xl shadow-blue-950/40">
+          <div className="relative isolate mx-auto w-full max-w-md">
+            <div className="relative z-10 rounded-2xl border border-slate-700/80 bg-[#10182B] p-5 shadow-2xl shadow-blue-950/40 sm:p-6">
               <div className="mb-6 flex items-center gap-2 border-b border-slate-700 pb-4">
                 <span className="h-3 w-3 rounded-full bg-red-400" />
                 <span className="h-3 w-3 rounded-full bg-yellow-400" />
                 <span className="h-3 w-3 rounded-full bg-green-400" />
-                <span className="ml-3 text-xs text-slate-500">
-                  developer.js
+                <span className="ml-3 text-xs text-slate-400">
+                  Developer.java
                 </span>
               </div>
 
-              <div className="space-y-5 font-mono text-sm">
-                <p className="text-slate-500">// A little about me</p>
+              <div className="space-y-4 overflow-x-auto font-mono text-xs sm:space-y-5 sm:text-sm">
+                <p className="text-slate-400">// Java Backend &amp; Full-Stack</p>
                 <p>
-                  <span className="text-purple-400">const</span>{" "}
-                  <span className="text-cyan-300">developer</span> = {"{"}
+                  <span className="text-purple-400">var</span>{" "}
+                  <span className="text-cyan-300">developer</span> ={" "}
+                  <span className="text-blue-300">Map</span>.of(
                 </p>
-                <div className="space-y-3 pl-5">
+                <div className="space-y-2.5 pl-4 sm:space-y-3 sm:pl-5">
                   <p>
-                    <span className="text-blue-300">name</span>:{" "}
-                    <span className="text-green-300">"Utkarsh Mishra"</span>,
+                    <span className="text-blue-300">&quot;name&quot;</span>,{" "}
+                    <span className="text-green-300">&quot;Utkarsh Mishra&quot;</span>,
                   </p>
                   <p>
-                    <span className="text-blue-300">degree</span>:{" "}
-                    <span className="text-green-300">"B.Tech CSE"</span>,
+                    <span className="text-blue-300">&quot;backend&quot;</span>,{" "}
+                    <span className="text-green-300">&quot;Java · Spring Boot&quot;</span>,
                   </p>
                   <p>
-                    <span className="text-blue-300">focus</span>:{" "}
-                    <span className="text-green-300">"Software Development"</span>,
+                    <span className="text-blue-300">&quot;frontend&quot;</span>,{" "}
+                    <span className="text-green-300">&quot;React · TypeScript&quot;</span>,
                   </p>
                   <p>
-                    <span className="text-blue-300">mindset</span>:{" "}
-                    <span className="text-green-300">"Always Learning"</span>
+                    <span className="text-blue-300">&quot;database&quot;</span>,{" "}
+                    <span className="text-green-300">&quot;SQL · PostgreSQL&quot;</span>
                   </p>
                 </div>
-                <p>{"}"}</p>
+                <p>);</p>
               </div>
 
-              <div className="mt-8 grid grid-cols-3 gap-3 border-t border-slate-700 pt-6">
+              <div className="mt-7 grid grid-cols-3 gap-2.5 border-t border-slate-700 pt-5 sm:mt-8 sm:gap-3 sm:pt-6">
                 <div className="rounded-xl bg-slate-800/70 p-3 text-center">
-                  <Code2 className="mx-auto mb-2 text-blue-400" size={21} />
-                  <span className="text-xs text-slate-400">Code</span>
+                  <Server className="mx-auto mb-2 text-blue-400" size={20} />
+                  <span className="text-xs text-slate-300">Backend</span>
                 </div>
                 <div className="rounded-xl bg-slate-800/70 p-3 text-center">
-                  <Terminal className="mx-auto mb-2 text-cyan-400" size={21} />
-                  <span className="text-xs text-slate-400">Learn</span>
+                  <Database className="mx-auto mb-2 text-cyan-400" size={20} />
+                  <span className="text-xs text-slate-300">SQL</span>
                 </div>
                 <div className="rounded-xl bg-slate-800/70 p-3 text-center">
-                  <Layers className="mx-auto mb-2 text-purple-400" size={21} />
-                  <span className="text-xs text-slate-400">Build</span>
+                  <Layers className="mx-auto mb-2 text-purple-400" size={20} />
+                  <span className="text-xs text-slate-300">Full-Stack</span>
                 </div>
               </div>
             </div>
 
-            <div className="absolute -bottom-5 -right-4 -z-10 h-full w-full rounded-2xl border border-blue-500/20" />
+            <div className="pointer-events-none absolute -bottom-3 -right-2 -z-10 h-full w-full rounded-2xl border border-blue-500/20 sm:-bottom-5 sm:-right-4" />
           </div>
         </div>
       </section>
@@ -232,76 +293,75 @@ function App() {
       {/* About Section */}
       <section
         id="about"
-        className="border-t border-slate-800 bg-[#0B1220] px-6 py-24"
+        aria-labelledby="about-heading"
+        className="border-t border-slate-800 bg-[#0B1220] px-6 py-16 sm:py-24"
       >
         <div className="mx-auto max-w-7xl">
           <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-blue-400">
             Get to know me
           </p>
 
-          <h2 className="text-4xl font-bold text-white sm:text-5xl">
+          <h2
+            id="about-heading"
+            className="text-3xl font-bold text-white sm:text-5xl"
+          >
             About Me
           </h2>
 
-          <div className="mt-12 grid gap-12 md:grid-cols-2">
+          <div className="mt-10 grid gap-10 sm:mt-12 md:grid-cols-2 md:gap-12">
             <div>
-              <h3 className="text-2xl font-semibold text-slate-200">
-                Learning today. Building for tomorrow.
+              <h3 className="text-xl font-semibold leading-snug text-slate-200 sm:text-2xl">
+                Currently learning, building, and strengthening my development
+                skills.
               </h3>
 
-              <p className="mt-6 leading-8 text-slate-400">
-                I'm a B.Tech Computer Science student at Sitare University,
-                currently in my second year. I'm interested in software
-                development and continuously working to strengthen my
-                technical foundations.
+              <p className="mt-5 text-base leading-7 text-slate-400 sm:mt-6 sm:leading-8">
+                I focus on understanding how backend services, databases, and
+                frontend interfaces work together. I believe in learning concepts
+                step by step and applying them through practical projects.
               </p>
 
-              <p className="mt-5 leading-8 text-slate-400">
-                My learning journey includes Java programming, data
-                structures and algorithms, databases, and web development.
-                I believe in understanding concepts deeply and applying
-                them through consistent practice and projects.
+              <p className="mt-4 text-base leading-7 text-slate-400 sm:mt-5 sm:leading-8">
+                I am currently learning and strengthening my skills in Java,
+                Spring Boot, REST APIs, SQL, React, and TypeScript. In my
+                projects, I have applied concepts such as application logic,
+                database integration, input validation, error handling, and
+                responsive user interface development.
               </p>
 
-              <p className="mt-5 leading-8 text-slate-400">
-                My goal is to grow into a capable software developer by
-                learning, building, solving problems, and improving every day.
+              <p className="mt-4 text-base leading-7 text-slate-400 sm:mt-5 sm:leading-8">
+                Alongside development, I regularly practice Data Structures and
+                Algorithms and have solved 200+ problems on LeetCode and 300+
+                problems on GeeksforGeeks. I aim to continuously improve my
+                problem-solving and programming skills.
               </p>
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid content-start gap-5 sm:grid-cols-2 md:grid-cols-1">
               <div className="rounded-2xl border border-slate-800 bg-[#10182B] p-6">
                 <h3 className="text-lg font-semibold text-blue-400">
-                  Education
+                  Backend Development
                 </h3>
-                <p className="mt-4 font-medium text-white">
-                  B.Tech in Computer Science
-                </p>
-                <p className="mt-2 text-sm text-slate-400">
-                  Sitare University
-                </p>
-                <p className="mt-1 text-sm text-slate-500">
-                  2025 – 2029
+                <p className="mt-3 text-sm leading-6 text-slate-300">
+                  Java · Spring Boot · REST APIs
                 </p>
               </div>
 
               <div className="rounded-2xl border border-slate-800 bg-[#10182B] p-6">
                 <h3 className="text-lg font-semibold text-blue-400">
-                  Primary Language
+                  Frontend Development
                 </h3>
-                <p className="mt-4 font-medium text-white">Java</p>
-                <p className="mt-2 text-sm text-slate-400">
-                  Programming and problem-solving
+                <p className="mt-3 text-sm leading-6 text-slate-300">
+                  React · TypeScript · HTML · CSS
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-slate-800 bg-[#10182B] p-6 sm:col-span-2">
+              <div className="rounded-2xl border border-slate-800 bg-[#10182B] p-6 sm:col-span-2 md:col-span-1">
                 <h3 className="text-lg font-semibold text-blue-400">
-                  Current Focus
+                  Database &amp; Engineering
                 </h3>
-                <p className="mt-4 text-slate-300">
-                  Data Structures & Algorithms · Web Development ·
-                  Database Management · Software Engineering
+                <p className="mt-3 text-sm leading-6 text-slate-300">
+                  PostgreSQL · MySQL · SQL · Validation · Testing
                 </p>
               </div>
             </div>
